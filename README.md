@@ -13,6 +13,7 @@ Static rebuild of the Wix site for www.mitchellbrooks.co.uk, hosted free on GitH
 | `contact.html` | Contact us (contact form) |
 | `accessibility-statement.html`, `legal-notice.html`, `privacy-policy.html` | Legal pages |
 | `404.html` | "Page not found" page |
+| `CNAME` | Tells GitHub Pages to serve the site on www.mitchellbrooks.co.uk |
 | `css/style.css` | All styling (colours are at the top) |
 | `js/main.js` | Mobile menu, case-study slider, contact form |
 | `images/`, `fonts/` | Images, logos and the Inter font |
