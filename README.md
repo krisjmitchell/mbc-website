@@ -16,7 +16,6 @@ Static rebuild of the Wix site for www.mitchellbrooks.co.uk, hosted free on GitH
 | `css/style.css` | All styling (colours are at the top) |
 | `js/main.js` | Mobile menu, case-study slider, contact form |
 | `images/`, `fonts/` | Images, logos and the Inter font |
-| `CNAME` | Tells GitHub Pages to use www.mitchellbrooks.co.uk |
 
 To change wording, open the page's `.html` file on GitHub, click the pencil icon, edit the text between the tags and click **Commit changes**. The site updates in about a minute.
 
@@ -31,9 +30,7 @@ To change wording, open the page's `.html` file on GitHub, click the pencil icon
 
 1. In the repo, go to **Settings**, then **Pages**.
 2. Under **Build and deployment**, set Source to **Deploy from a branch**, Branch to **main** and folder to **/ (root)**. Click **Save**.
-3. Because the `CNAME` file is included, the **Custom domain** box will show `www.mitchellbrooks.co.uk`. It will show a DNS warning until step 4 is done. That is expected.
-
-**To preview before changing DNS:** temporarily delete the `CNAME` file in the repo. The site then appears at `https://krisjmitchell.github.io/mbc-website/`. Put `CNAME` back (or type the domain into the Custom domain box) when you're ready to go live.
+3. After a minute or two the site appears at `https://krisjmitchell.github.io/mbc-website/`. Check it there before changing any DNS.
 
 ## 3. Connect the contact form (Formspree)
 
@@ -62,6 +59,6 @@ Until this is done, the form tells visitors to email or phone instead.
 - **Do not touch** MX, TXT (SPF / Microsoft verification), the `autodiscover` CNAME, or anything starting with `_` or `selector`. Those run your Microsoft 365 email.
 - Check GitHub's current IP addresses at docs.github.com ("Managing a custom domain for your GitHub Pages site") before entering them.
 
-Then, back in **Settings → Pages**, wait for the DNS check to go green and tick **Enforce HTTPS** (the certificate can take up to an hour or so to appear).
+Then, back in **Settings → Pages**, type `www.mitchellbrooks.co.uk` into **Custom domain** and click **Save**. Wait for the DNS check to go green and tick **Enforce HTTPS** (the certificate can take up to an hour or so to appear).
 
 Finally, send and receive a test email to confirm mail still works.
