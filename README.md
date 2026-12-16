@@ -10,7 +10,7 @@ Static rebuild of the Wix site for www.mitchellbrooks.co.uk, hosted free on GitH
 | `what-we-do.html` | What we do (services and case studies) |
 | `who-we-are.html` | Who we are (with contact form) |
 | `where-we-work.html` | Where we work |
-| `contact.html` | Free initial quote (contact form) |
+| `contact.html` | Contact us (contact form) |
 | `accessibility-statement.html`, `legal-notice.html`, `privacy-policy.html` | Legal pages |
 | `404.html` | "Page not found" page |
 | `css/style.css` | All styling (colours are at the top) |
