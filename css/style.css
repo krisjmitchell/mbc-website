@@ -335,3 +335,18 @@ main { padding-top: var(--gap); }
 
 /* 404 */
 .notfound { text-align: center; padding: 120px var(--pad); }
+
+/* World map (Where we work) */
+.map-panel h2 { margin-bottom: .6em; }
+.world-map { width: 100%; height: auto; display: block; }
+.world-map .land path { fill: #cfd8d2; stroke: #ffffff; stroke-width: .5; transition: fill .2s; }
+.world-map .land path:hover { fill: #b4c3b9; }
+.world-map .land path.on { fill: var(--green); }
+.world-map .land path.on:hover { fill: var(--green-dark); }
+.world-map .pins circle { fill: var(--green); stroke: #fff; stroke-width: 1.5; }
+.world-map .pins .pulse { fill: rgba(6, 120, 51, .25); stroke: none; transform-box: fill-box; transform-origin: center; animation: pin-pulse 2.4s ease-out infinite; }
+@keyframes pin-pulse { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(2); opacity: 0; } }
+.country-list { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.country-list li { background: var(--white); border: 1px solid var(--mint); border-radius: 999px; padding: 6px 14px; font-size: .9rem; }
+.country-list li::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-right: 8px; vertical-align: middle; }
+@media (prefers-reduced-motion: reduce) { .world-map .pins .pulse { display: none; } }
