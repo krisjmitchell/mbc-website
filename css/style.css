@@ -215,13 +215,34 @@ main { padding-top: var(--gap); }
 
 /* Accreditations */
 .accreditations h2 { font-size: 1.6rem; font-weight: 400; margin-bottom: 1.5em; }
-.logo-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 32px; align-items: center;
-  list-style: none; margin: 0; padding: 0;
+/* Accreditations: scrolling logo bar */
+.logo-marquee {
+  overflow: hidden; position: relative;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
-.logo-grid li { display: flex; justify-content: center; }
-.logo-grid img { max-height: 70px; width: auto; max-width: 220px; }
-@media (max-width: 640px) { .logo-grid { grid-template-columns: repeat(2, 1fr); } .logo-grid img { max-height: 50px; max-width: 150px; } }
+.logo-track {
+  list-style: none; margin: 0; padding: 8px 0;
+  display: flex; align-items: center; gap: 72px; width: max-content;
+  animation: logo-scroll 35s linear infinite;
+}
+.logo-marquee:hover .logo-track, .logo-marquee:focus-within .logo-track { animation-play-state: paused; }
+.logo-track li { flex: 0 0 auto; }
+.logo-track a { display: flex; align-items: center; justify-content: center; width: 200px; height: 64px; border-radius: 8px; }
+.logo-track img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform .2s; }
+.logo-track a:hover img { transform: scale(1.06); }
+/* The list is repeated once, so moving by half its width (plus half a gap) loops seamlessly */
+@keyframes logo-scroll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 36px)); } }
+@media (max-width: 640px) {
+  .logo-track { gap: 44px; animation-duration: 25s; }
+  .logo-track a { width: 140px; height: 48px; }
+  @keyframes logo-scroll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 22px)); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee { -webkit-mask-image: none; mask-image: none; }
+  .logo-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; padding: 0 var(--pad); }
+  .logo-track li[aria-hidden="true"] { display: none; }
+}
 
 /* Text columns */
 .cols-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
