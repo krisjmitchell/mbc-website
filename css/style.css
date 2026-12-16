@@ -343,7 +343,7 @@ main { padding-top: var(--gap); }
 .footer-grid .social { margin: 0 auto; }
 @media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
-.footer-logo { display: flex; justify-content: center; margin-bottom: 44px; }
+.footer-logo { display: flex; justify-content: center; padding-bottom: 40px; margin-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,.15); }
 .footer-logo img { width: 280px; }
 @media (max-width: 520px) { .footer-logo img { width: 220px; } }
 .site-footer h2 { font-size: 1rem; font-weight: 600; margin-bottom: 1em; }
