@@ -381,7 +381,10 @@ main { padding-top: var(--gap); }
 .card-icon svg { width: 26px; height: 26px; }
 
 /* Case studies heading (What we do page) */
-.case-studies { padding-top: clamp(40px, 6vw, 80px); }
+.case-studies { padding-top: clamp(64px, 9vw, 128px); }
 .case-head { margin-bottom: 24px; }
 .case-head h2 { margin: 0 0 8px; }
 .case-head p { margin: 0; color: var(--muted, #5a5a5c); }
+
+/* Keep the sectors heading from leaving one word on its own line */
+h2 { text-wrap: balance; }
