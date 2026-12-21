@@ -19,35 +19,56 @@ document.documentElement.classList.remove('no-js');
   });
 })();
 
-// Projects carousel
-document.querySelectorAll('[data-carousel]').forEach(function (root) {
-  var slides = root.querySelectorAll('.slide');
-  var count = root.querySelector('.carousel-count');
-  var i = 0;
-  function show(n) {
-    i = (n + slides.length) % slides.length;
-    slides.forEach(function (s, k) {
-      var on = k === i;
-      s.classList.toggle('active', on);
-      s.setAttribute('aria-hidden', on ? 'false' : 'true');
-    });
-    if (count) count.textContent = (i + 1) + ' / ' + slides.length;
-  }
-  root.querySelector('[data-prev]').addEventListener('click', function () { show(i - 1); });
-  root.querySelector('[data-next]').addEventListener('click', function () { show(i + 1); });
-  show(0);
-});
-
 // Contact forms (Formspree)
+// Per-field error messages: each one names the field and how to fix it
+function errorText(el) {
+  if (el.type === 'checkbox') return 'Please tick this box so we can reply to you.';
+  if (el.type === 'email' && el.validity.typeMismatch) return 'Enter a full email address, like name@company.co.uk.';
+  var label = el.labels && el.labels[0] ? el.labels[0].textContent.replace('*', '').trim().toLowerCase() : 'this field';
+  return 'Enter your ' + label + '.';
+}
+function showError(el) {
+  var msg = document.createElement('span');
+  msg.className = 'field-error';
+  msg.id = (el.id || el.name) + '-error';
+  msg.textContent = errorText(el);
+  var after = el.type === 'checkbox' ? el.closest('label') : el;
+  after.insertAdjacentElement('afterend', msg);
+  el.setAttribute('aria-invalid', 'true');
+  el.setAttribute('aria-describedby', msg.id);
+  var clear = function () {
+    if (!el.checkValidity()) return;
+    el.removeAttribute('aria-invalid');
+    el.removeAttribute('aria-describedby');
+    if (msg.parentNode) msg.parentNode.removeChild(msg);
+  };
+  el.addEventListener('input', clear);
+  el.addEventListener('change', clear);
+}
+function clearErrors(form) {
+  form.querySelectorAll('.field-error').forEach(function (m) { m.parentNode.removeChild(m); });
+  form.querySelectorAll('[aria-invalid]').forEach(function (el) {
+    el.removeAttribute('aria-invalid');
+    el.removeAttribute('aria-describedby');
+  });
+}
+
 document.querySelectorAll('form[data-contact-form]').forEach(function (form) {
   var status = form.querySelector('.form-status');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     status.className = 'form-status';
-    if (!form.checkValidity()) {
-      status.textContent = 'Please fill in all the required fields.';
+    clearErrors(form);
+    var invalid = Array.prototype.filter.call(form.querySelectorAll('input, select, textarea'), function (el) {
+      return !el.checkValidity();
+    });
+    if (invalid.length) {
+      invalid.forEach(showError);
+      status.textContent = invalid.length === 1
+        ? 'Please check the highlighted field.'
+        : 'Please check the ' + invalid.length + ' highlighted fields.';
       status.classList.add('err');
-      form.reportValidity();
+      invalid[0].focus();
       return;
     }
     if (form.action.indexOf('YOUR_FORM_ID') !== -1) {
