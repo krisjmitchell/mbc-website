@@ -19,6 +19,19 @@ document.documentElement.classList.remove('no-js');
   });
 })();
 
+// Pause / play for the scrolling accreditation logos
+(function () {
+  var btn = document.querySelector('.marquee-toggle');
+  if (!btn) return;
+  var bar = document.getElementById(btn.getAttribute('aria-controls'));
+  var label = btn.querySelector('.marquee-label');
+  btn.addEventListener('click', function () {
+    var paused = bar.classList.toggle('paused');
+    btn.classList.toggle('is-paused', paused);
+    label.textContent = paused ? 'Play' : 'Pause';
+  });
+})();
+
 // Contact forms (Formspree)
 // Per-field error messages: each one names the field and how to fix it
 function errorText(el) {
