@@ -401,11 +401,13 @@ main { padding-top: var(--gap); }
 h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 
-/* Home hero with the numbers band along its foot */
+/* Hero (home, What we do) with the numbers band along its foot */
 .hero-stats { flex-direction: column; align-items: stretch; justify-content: flex-end; }
 .hero-stats .hero-content { padding-bottom: clamp(24px, 4vw, 48px); }
 .hero-stats .numbers-band { position: relative; background: rgba(6, 120, 51, .9); }
 .hero-stats .numbers-band ul { padding: 24px clamp(24px, 5vw, 64px); }
+/* What we do: on phones, show the dark tank behind the text, not the pump motors */
+@media (max-width: 640px) { .hero-pumps { background-position: 10% center; } }
 
 /* Recent work (home page) */
 .recent-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; margin-bottom: 28px; }
